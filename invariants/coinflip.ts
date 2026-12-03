@@ -41,6 +41,11 @@ export function winPayout(stake: bigint): bigint {
   return (stake * PAYOUT_NUMERATOR) / PAYOUT_DENOMINATOR;
 }
 
+/** Bank reserve required before place: payout minus stake. */
+export function bankExtra(stake: bigint): bigint {
+  return winPayout(stake) - stake;
+}
+
 export function byte0(randomHex: string): number {
   if (!HEX.test(randomHex)) throw new Error("bad random");
   return parseInt(randomHex.slice(0, 2), 16);
@@ -158,4 +163,9 @@ export function rerequest(books: Books, id: string, signingValue: string): Books
   bet.signingValue = seed.toString();
   next.usedSigningValues.push(seed.toString());
   return next;
+}
+
+/** Count of bets still open (not resolved / rerequest). */
+export function openBetCount(books: Books): number {
+  return books.bets.filter((b) => b.status === "open").length;
 }
