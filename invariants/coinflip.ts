@@ -169,3 +169,8 @@ export function rerequest(books: Books, id: string, signingValue: string): Books
 export function openBetCount(books: Books): number {
   return books.bets.filter((b) => b.status === "open").length;
 }
+
+/** Count of bets waiting for a fresh entropy sample after rejection. */
+export function rerequestCount(books: Books): number {
+  return books.bets.filter((b) => b.status === "rerequest").length;
+}
