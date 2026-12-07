@@ -179,3 +179,8 @@ export function rerequestCount(books: Books): number {
 export function resolvedBetCount(books: Books): number {
   return books.bets.filter((b) => b.status === "resolved").length;
 }
+
+/** True when no bets have been placed. */
+export function isEmptyBooks(books: Books): boolean {
+  return books.bets.length === 0;
+}
