@@ -174,3 +174,8 @@ export function openBetCount(books: Books): number {
 export function rerequestCount(books: Books): number {
   return books.bets.filter((b) => b.status === "rerequest").length;
 }
+
+/** Count of bets already resolved (heads or tails). */
+export function resolvedBetCount(books: Books): number {
+  return books.bets.filter((b) => b.status === "resolved").length;
+}
