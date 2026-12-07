@@ -190,3 +190,8 @@ export function isAllResolved(books: Books): boolean {
   if (books.bets.length === 0) return false;
   return openBetCount(books) === 0 && rerequestCount(books) === 0;
 }
+
+/** True when at least one bet is still open. */
+export function hasOpenBets(books: Books): boolean {
+  return openBetCount(books) > 0;
+}
