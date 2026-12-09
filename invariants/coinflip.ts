@@ -200,3 +200,8 @@ export function hasOpenBets(books: Books): boolean {
 export function hasRerequest(books: Books): boolean {
   return rerequestCount(books) > 0;
 }
+
+/** True when payout extras remain locked for open or rerequest bets. */
+export function isReservedPositive(books: Books): boolean {
+  return BigInt(books.reserved) > 0n;
+}
