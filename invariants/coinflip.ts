@@ -195,3 +195,8 @@ export function isAllResolved(books: Books): boolean {
 export function hasOpenBets(books: Books): boolean {
   return openBetCount(books) > 0;
 }
+
+/** True when at least one bet is waiting for a fresh entropy sample. */
+export function hasRerequest(books: Books): boolean {
+  return rerequestCount(books) > 0;
+}
