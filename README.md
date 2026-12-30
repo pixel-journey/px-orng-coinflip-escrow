@@ -4,6 +4,8 @@
 > **Sources:** [SOURCES.md](SOURCES.md)  
 > **Path:** `px-contract-examples-vault` (private index; not this public course)
 
+Two stakes of `1` pay `2` together. One stake of `2` pays `3`. A 1-unit win reserves `0`. [TWO-SINGLES.md](TWO-SINGLES.md).
+
 **Goal:** Heads/tails with **200 bps edge** (`19600/10000`), bank reserve of the extra, rejection of bytes 254–255, and once-only settle across `randnotify` / `receiverand`.
 
 **Code under test:** `npm test` (+ client action tests). No live `orng.wax`.
